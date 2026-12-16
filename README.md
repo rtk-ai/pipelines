@@ -111,26 +111,25 @@ quality_pipeline = 1.0
 Commit it next to `pipeline.toml`; the next crawl of that commit picks it up (an already-listed
 pipeline gets an update PR).
 
-### `[pipeline] note` (authors)
+### `[dependency.<name>]` (authors)
 
-```toml
-[pipeline]
-name    = "laya-tiered"
-rtk_min = "1.3.0"
-note    = "runs on your CPU, needs 2 GB of free RAM"   # at most 40 characters
-```
-
-One plain line someone must know before choosing the pipeline, such as the hardware it needs.
-`/pipelines/index.json` carries it, and `rtk init` shows it at the end of the pipeline's line in
-its menu; `rtk init -g --pipeline <name>` prints it before installing. Longer text is cut to 40
-characters with `…`, control characters become spaces, and `rtk pipeline validate` warns (W029).
-rtk 1.2 and older refuse the key, so set `rtk_min` with it.
+A pipeline whose upstream needs a local service, such as a decision model on the user's computer,
+declares it as a `[dependency.<name>]` recipe: one exact npm package with its sha512, the full
+`package-lock.json` as `npm_lock`, the command that starts it and the local address it answers on.
+`rtk init` shows the recipe and installs it only after a yes. The format is in rtk's
+[writing pipelines guide](https://github.com/rtk-ai/rtk/blob/master/docs/guide/pipelines/writing-pipelines.md).
+rtk 1.3 and older refuse a file with `[dependency]`, so set `rtk_min = "1.4.0"` with it.
+A requirement someone must know before choosing the pipeline, such as the hardware it needs, goes
+in the recipe's `needs` line. rtk does not know a `note` key under `[pipeline]` and refuses the
+file.
 
 ## Reviewing a PR
 
 Read the body top to bottom: rtk's own disclosure, every text block in full, the egress table,
-overrides. Read `[pipeline] note` in the file too: `rtk init` shows it to everyone choosing a
-pipeline, so it must state a requirement, not advertise. Tick the checklist in the PR template.
+overrides. A `[dependency]` recipe installs code that runs at every login: read its `files` in
+full, check that `run` starts one of those files or a bin of the pinned package, and that `npm`
+names the package the README describes. Its `about` and `needs` lines are shown before the
+install question, so they must state a requirement, not advertise. Tick the checklist in the PR template.
 Merge = listed. Close = never again for that commit (a new commit by the author gets a fresh PR).
 Repeated abuse → `blocklist.toml`.
 
