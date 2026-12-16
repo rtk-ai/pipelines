@@ -1,0 +1,10 @@
+owner = "aeppling"
+repo = "rtk-pipeline-laya-tiered"
+sha = "72985908cefb3a6acfd9b2605c39be658f72190b"
+name = "laya-tiered"
+tier = "text"
+source = "github"
+rtk = "v1.4.0"
+pr = 0
+submitted_at = "2026-12-16T11:10:55.106Z"
+
