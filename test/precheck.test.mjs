@@ -30,7 +30,8 @@ test('entry.toml round-trips and validates', () => {
   assert.ok(validateEntry({ ...e, tier: 'refused' }, 'e').length === 1)
 })
 
-const RTK = process.env.RTK_BIN || ['x86_64-unknown-linux-musl', 'aarch64-apple-darwin', ''].map((k) => join(ROOT, '.cache/rtk/v1.0.1', k, 'rtk')).find(existsSync)
+const PINNED = JSON.parse(readFileSync(join(ROOT, 'rtk.pin'), 'utf8')).version
+const RTK = process.env.RTK_BIN || ['x86_64-unknown-linux-musl', 'aarch64-apple-darwin', ''].map((k) => join(ROOT, '.cache/rtk', PINNED, k, 'rtk')).find(existsSync)
 
 test('with the pinned rtk binary: rtk refuses api_key_command and validation errors, accepts laya-delegate', { skip: !RTK && 'no pinned rtk binary (run scripts/rtk-pinned.sh)' }, () => {
   const facts = loadRtkFacts({ bin: RTK })
@@ -45,5 +46,5 @@ test('with the pinned rtk binary: rtk refuses api_key_command and validation err
   assert.equal(ok.add_exit_code, 0)
   assert.ok(ok.add_stdout.includes('inline directive — full text'))
   assert.equal(ok.tier, 'text')
-  assert.equal(facts.version, 'v1.0.1')
+  assert.equal(facts.version, PINNED)
 })
