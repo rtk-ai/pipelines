@@ -7,5 +7,14 @@
   },
   "aeppling/rtk-pipeline-default-bash-compress": {
     "discussion_url": "https://github.com/rtk-ai/pipelines/discussions/18"
+  },
+  "aeppling/rtk-pipeline-laya-delegate@492acadfabed5469bc6d91b4adc210f8261260b2": {
+    "approved_at": "2026-12-16T12:18:37+01:00",
+    "approved_by": "aeppling",
+    "discussion_url": "https://github.com/rtk-ai/pipelines/discussions/26",
+    "pr": 24
+  },
+  "aeppling/rtk-pipeline-laya-delegate": {
+    "discussion_url": "https://github.com/rtk-ai/pipelines/discussions/26"
   }
 }
