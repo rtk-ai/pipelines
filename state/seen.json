@@ -53,5 +53,19 @@
     "result": "rejected",
     "at": "2026-11-27T21:20:43.644Z",
     "reason": "rtk_refused: rtk: validation errors E001 E002"
+  },
+  "aeppling/rtk-pipeline-laya-delegate@492acadfabed5469bc6d91b4adc210f8261260b2": {
+    "result": "pr",
+    "at": "2026-12-16T11:10:55.106Z",
+    "pr": "https://github.com/rtk-ai/pipelines/pull/24",
+    "label": "needs-reading",
+    "tier": "text"
+  },
+  "aeppling/rtk-pipeline-laya-tiered@72985908cefb3a6acfd9b2605c39be658f72190b": {
+    "result": "pr",
+    "at": "2026-12-16T11:10:55.106Z",
+    "pr": "https://github.com/rtk-ai/pipelines/pull/25",
+    "label": "needs-reading",
+    "tier": "text"
   }
 }
