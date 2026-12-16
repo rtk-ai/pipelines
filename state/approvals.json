@@ -16,5 +16,14 @@
   },
   "aeppling/rtk-pipeline-laya-delegate": {
     "discussion_url": "https://github.com/rtk-ai/pipelines/discussions/26"
+  },
+  "aeppling/rtk-pipeline-laya-tiered@72985908cefb3a6acfd9b2605c39be658f72190b": {
+    "approved_at": "2026-12-16T12:18:50+01:00",
+    "approved_by": "aeppling",
+    "discussion_url": "https://github.com/rtk-ai/pipelines/discussions/27",
+    "pr": 25
+  },
+  "aeppling/rtk-pipeline-laya-tiered": {
+    "discussion_url": "https://github.com/rtk-ai/pipelines/discussions/27"
   }
 }
